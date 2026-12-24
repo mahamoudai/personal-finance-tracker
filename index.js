@@ -64,6 +64,9 @@ app.get('/api/health', (req, res) => {
     });
 });
 
+
+
+export default connectDB;
 // Start server
 const startServer = async () => {
     await connectDB();
