@@ -17,6 +17,7 @@ import swaggerUi from 'swagger-ui-express';
 
 import express from 'express';
 dotenv.config();
+// dotenv.config({ path: './.env' });
 
 const app = express();
 const limiter = rateLimit({
@@ -45,11 +46,6 @@ app.use('/transactions', transactionRoutes);
 app.use('/upload', uploadRoutes);
 
 
-// Error Handling Middleware
-app.use(notFound);
-app.use(errorHandler);
-
-
 
 // Home route
 app.get('/', (req, res) => {
@@ -58,15 +54,16 @@ app.get('/', (req, res) => {
 
 // Health check
 app.get('/api/health', (req, res) => {
-    res.json({
+    res.status(200).json({
         success: true,
         message: 'API is healthy'
     });
 });
 
+// Error Handling Middleware
+app.use(notFound);
+app.use(errorHandler);
 
-
-export default connectDB;
 // Start server
 const startServer = async () => {
     await connectDB();
