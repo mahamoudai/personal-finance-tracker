@@ -1,0 +1,24 @@
+{
+  "name": "personal-finance-tracker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+ "scripts": {
+  "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\""
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mahamoudai/personal-finance-tracker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mahamoudai/personal-finance-tracker/issues"
+  },
+  "homepage": "https://github.com/mahamoudai/personal-finance-tracker#readme",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
